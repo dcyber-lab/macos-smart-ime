@@ -571,6 +571,11 @@
 - Split the README install steps into release-zip and from-source paths, and documented re-granting Accessibility and Screen Recording after each install (ad-hoc signing).
 - `install.command` now ends with an English message.
 
+## 2026-11-30 — No full-width letters on Return
+
+- Removed librime's `full_shape` switch from `smartime_pinyin` and its `Shift+Space` / `Control+Shift+3` toggles and `save_options` entry. A stray `Shift+Space` turned it on, after which Return committed full-width `ｚｉｐ`, which reads as `z i p`.
+- Return now always commits the half-width raw input. Checked with a librime probe: `Shift+Space`, `zip`, Return commits `zip`.
+
 ### Expected Usage
 
 - Add a new dated section for each meaningful coding session.
