@@ -179,7 +179,12 @@ public final class IMEInputController: IMKInputController, @unchecked Sendable {
                         : (state.candidatePageIndex > 0 ? KeyCode.pageUp : nil)
                     if let pageKey {
                         let pageEvent = InputKeyEvent(keyCode: pageKey, characters: "", charactersIgnoringModifiers: "", modifierFlags: 0)
-                        return apply(chineseEngine?.process(pageEvent), sender: sender)
+                        guard let flipped = chineseEngine?.process(pageEvent) else { return true }
+                        // librime keeps the in-page position across a flip; ↓ continues at the new page's
+                        // first candidate and ↑ at the previous page's last, so no candidate is skipped.
+                        let count = flipped.state.candidates.count
+                        guard flipped.commitText == nil, count > 0 else { return apply(flipped, sender: sender) }
+                        return apply(chineseEngine?.highlightCandidate(at: highlightedIndex > 0 ? 0 : count - 1), sender: sender)
                     }
                 }
                 if let targetIndex {

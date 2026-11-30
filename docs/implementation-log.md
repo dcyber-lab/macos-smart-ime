@@ -576,6 +576,11 @@
 - Removed librime's `full_shape` switch from `smartime_pinyin` and its `Shift+Space` / `Control+Shift+3` toggles and `save_options` entry. A stray `Shift+Space` turned it on, after which Return committed full-width `ｚｉｐ`, which reads as `z i p`.
 - Return now always commits the half-width raw input. Checked with a librime probe: `Shift+Space`, `zip`, Return commits `zip`.
 
+## 2026-11-30 — ↓/↑ page flip lands on the adjacent candidate
+
+- librime keeps the in-page position on Page_Down/Page_Up, so ↓ on the last candidate of page 1 highlighted the last candidate of page 2 and skipped four. After a ↓ flip the controller now highlights the new page's first candidate; after a ↑ flip, the previous page's last.
+- Checked the librime behavior with a probe (`da`, highlight 5th, Page_Down → page 2, highlight still 5th).
+
 ### Expected Usage
 
 - Add a new dated section for each meaningful coding session.
